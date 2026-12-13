@@ -3,29 +3,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>시간표</title>
-<link rel="apple-touch-icon" sizes="180x180" href="./honseo.png?v=7">
-<link rel="icon" type="image/png" href="./honseo.png?v=7">
+<link rel="apple-touch-icon" sizes="180x180" href="./honseo.png?v=8">
+<link rel="icon" type="image/png" href="./honseo.png?v=8">
 <meta name="apple-mobile-web-app-capable" content="no">
 <meta name="apple-mobile-web-app-title" content="시간표">
 <meta name="theme-color" content="#f7f8fa">
 <style>
-*{box-sizing:border-box}body{font:16px system-ui,-apple-system,sans-serif;background:#f7f8fa;color:#243047;margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center}main{width:min(86%,340px);text-align:center;padding:24px 0}img{width:108px;height:108px;border-radius:24px}h1{font-size:26px;margin:18px 0}p{color:#687487;line-height:1.6;font-size:14px}a{display:block;margin:20px auto;background:#347ce3;color:white;border-radius:12px;padding:14px 20px;text-decoration:none;font-weight:600;min-height:48px}a:focus-visible{outline:3px solid #a2c7ff;outline-offset:3px}
+*{box-sizing:border-box}body{font:16px system-ui,-apple-system,sans-serif;background:#f7f8fa;color:#243047;margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center}main{width:min(86%,340px);text-align:center;padding:24px 0}img{width:108px;height:108px;border-radius:24px}h1{font-size:26px;margin:18px 0}p{color:#687487;line-height:1.6;font-size:14px}a{display:block;margin:20px auto;background:#347ce3;color:white;border-radius:12px;padding:14px 20px;text-decoration:none;font-weight:600;min-height:48px}button{display:block;width:100%;margin:16px auto;background:#347ce3;color:white;border:0;border-radius:12px;padding:14px 20px;font:600 16px system-ui;min-height:48px}button[hidden]{display:none}a:focus-visible{outline:3px solid #a2c7ff;outline-offset:3px}
 </style></head>
-<body><main><img src="./honseo.png?v=7" alt=""><h1>시간표</h1><p id="hint">시간표를 여는 중입니다.</p><a id="open" href="https://script.google.com/macros/s/AKfycbxdLTVrNGh1dGAZiFtBUfrTUPrZ51Ju4D8qK5WqeQ2WV3uuGEQSDeR-SbmDlXU32-nK/exec?icon=a">시간표 열기</a></main>
+<body><main><img src="./honseo.png?v=8" alt=""><h1>시간표</h1><p id="hint">홈 화면에 추가하려면 Safari에서 열어 주세요.</p><button id="prepare" type="button">홈 화면 추가 준비</button><a id="open" href="https://script.google.com/macros/s/AKfycbxdLTVrNGh1dGAZiFtBUfrTUPrZ51Ju4D8qK5WqeQ2WV3uuGEQSDeR-SbmDlXU32-nK/exec?icon=a">지금 시간표 열기</a></main>
 <script>
 (() => {
   const url = new URL(window.location.href);
-  const install = url.searchParams.get('install') === '1';
   const link = document.getElementById('open');
   const hint = document.getElementById('hint');
-  if (install) {
-    hint.textContent = '이 화면에서 Safari 공유 → 홈 화면에 추가를 누르세요. 시간표 열기 버튼은 아직 누르지 마세요.';
-    // Save the normal launch URL as the current address without leaving the icon setup screen.
-    url.searchParams.delete('install');
-    try { history.replaceState(null, '', url.pathname + '?v=7'); } catch (_) {}
+  const prepare = document.getElementById('prepare');
+  const kakao = /KAKAOTALK/i.test(navigator.userAgent);
+  const standalone = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  // Installation links remain unchanged when passed to Safari from KakaoTalk.
+  if (url.searchParams.get('open') === '1' || standalone) {
+    prepare.hidden = true;
+    hint.textContent = '시간표를 여는 중입니다.';
+    window.location.replace(link.href);
     return;
   }
-  // Both Safari shortcuts and standalone launches use the same destination.
-  window.location.replace(link.href);
+  if (kakao) {
+    hint.textContent = '카카오톡 메뉴에서 Safari로 열기를 눌러 주세요. Safari에서 홈 화면에 추가할 수 있어요.';
+    prepare.hidden = true;
+    return;
+  }
+  hint.textContent = '홈 화면 추가 준비를 누른 다음 Safari의 공유 → 홈 화면에 추가를 선택하세요.';
+  prepare.addEventListener('click', () => {
+    const launch = new URL(window.location.href);
+    launch.search = '?open=1&v=8';
+    launch.hash = '';
+    try {
+      history.replaceState(null, '', launch.href);
+      prepare.hidden = true;
+      hint.textContent = '준비 완료! 지금 Safari 공유 → 홈 화면에 추가를 눌러 주세요. 새로고침하거나 시간표 열기를 누르지 마세요.';
+    } catch (_) {
+      hint.textContent = '주소를 변경하지 못했습니다. 이 화면을 홈 화면에 추가하고 실행 시 시간표 열기를 눌러 주세요.';
+    }
+  });
 })();
 </script></body></html>
