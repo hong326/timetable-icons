@@ -3,19 +3,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>시간표</title>
-<link rel="apple-touch-icon" sizes="180x180" href="./honseo.png?v=4">
-<link rel="icon" type="image/png" href="./honseo.png?v=4">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="./honseo.png?v=7">
+<link rel="icon" type="image/png" href="./honseo.png?v=7">
+<meta name="apple-mobile-web-app-capable" content="no">
 <meta name="apple-mobile-web-app-title" content="시간표">
 <meta name="theme-color" content="#f7f8fa">
 <style>
 *{box-sizing:border-box}body{font:16px system-ui,-apple-system,sans-serif;background:#f7f8fa;color:#243047;margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center}main{width:min(86%,340px);text-align:center;padding:24px 0}img{width:108px;height:108px;border-radius:24px}h1{font-size:26px;margin:18px 0}p{color:#687487;line-height:1.6;font-size:14px}a{display:block;margin:20px auto;background:#347ce3;color:white;border-radius:12px;padding:14px 20px;text-decoration:none;font-weight:600;min-height:48px}a:focus-visible{outline:3px solid #a2c7ff;outline-offset:3px}
 </style></head>
-<body><main><img src="./honseo.png?v=4" alt=""><h1>시간표</h1><p id="hint">공유 메뉴에서 홈 화면에 추가하세요.</p><a id="open" href="https://script.google.com/macros/s/AKfycbxdLTVrNGh1dGAZiFtBUfrTUPrZ51Ju4D8qK5WqeQ2WV3uuGEQSDeR-SbmDlXU32-nK/exec?icon=a">시간표 열기</a></main>
+<body><main><img src="./honseo.png?v=7" alt=""><h1>시간표</h1><p id="hint">시간표를 여는 중입니다.</p><a id="open" href="https://script.google.com/macros/s/AKfycbxdLTVrNGh1dGAZiFtBUfrTUPrZ51Ju4D8qK5WqeQ2WV3uuGEQSDeR-SbmDlXU32-nK/exec?icon=a">시간표 열기</a></main>
 <script>
-const standalone = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-if (standalone) {
-  document.getElementById('hint').textContent = '시간표를 여는 중입니다.';
-  window.location.replace(document.getElementById('open').href);
-}
+(() => {
+  const url = new URL(window.location.href);
+  const install = url.searchParams.get('install') === '1';
+  const link = document.getElementById('open');
+  const hint = document.getElementById('hint');
+  if (install) {
+    hint.textContent = '이 화면에서 Safari 공유 → 홈 화면에 추가를 누르세요. 시간표 열기 버튼은 아직 누르지 마세요.';
+    // Save the normal launch URL as the current address without leaving the icon setup screen.
+    url.searchParams.delete('install');
+    try { history.replaceState(null, '', url.pathname + '?v=7'); } catch (_) {}
+    return;
+  }
+  // Both Safari shortcuts and standalone launches use the same destination.
+  window.location.replace(link.href);
+})();
 </script></body></html>
