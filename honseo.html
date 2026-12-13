@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시간표</title>
-<link rel="apple-touch-icon" sizes="180x180" href="./honseo.png">
-<link rel="icon" type="image/png" href="./honseo.png">
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>시간표</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./seunghyon.png?v=4">
+<link rel="icon" type="image/png" href="./seunghyon.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="시간표">
-<style>body{font:16px system-ui,sans-serif;background:#f7f8fa;color:#243047;margin:0;min-height:100vh;display:grid;place-items:center}main{width:min(85%,340px);text-align:center}img{width:108px;height:108px;border-radius:24px}a,button{display:block;margin:16px auto;background:#347ce3;color:white;border:0;border-radius:12px;padding:14px 20px;text-decoration:none;font:inherit}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #ccd2db;border-radius:8px;font:inherit}p{color:#687487;line-height:1.5}</style></head>
-<body><main><img src="./honseo.png" alt=""><h1>시간표</h1><p id="hint">Safari 공유 메뉴에서 홈 화면에 추가하세요.</p><a id="open" hidden>시간표 열기</a><form id="config" hidden><input id="url" type="url" required placeholder="시간표 배포 주소"><button>주소 저장 및 열기</button></form></main>
+<meta name="theme-color" content="#f7f8fa">
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,-apple-system,sans-serif;background:#f7f8fa;color:#243047;margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center}main{width:min(86%,340px);text-align:center;padding:24px 0}img{width:108px;height:108px;border-radius:24px}h1{font-size:26px;margin:18px 0}p{color:#687487;line-height:1.6;font-size:14px}a{display:block;margin:20px auto;background:#347ce3;color:white;border-radius:12px;padding:14px 20px;text-decoration:none;font-weight:600;min-height:48px}a:focus-visible{outline:3px solid #a2c7ff;outline-offset:3px}
+</style></head>
+<body><main><img src="./seunghyon.png?v=4" alt=""><h1>시간표</h1><p id="hint">공유 메뉴에서 홈 화면에 추가하세요.</p><a id="open" href="https://script.google.com/macros/s/AKfycbxdLTVrNGh1dGAZiFtBUfrTUPrZ51Ju4D8qK5WqeQ2WV3uuGEQSDeR-SbmDlXU32-nK/exec?icon=b">시간표 열기</a></main>
 <script>
-const role='a', key='timetable-launcher-'+role;
-function valid(s){try{const u=new URL(s);if(u.origin!=='https://script.google.com'||!/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname))return '';u.search='';u.hash='';u.searchParams.set('icon',role);return u.href;}catch{return '';}}
-function get(){try{return localStorage.getItem(key)||'';}catch{return '';}}
-function save(s){try{localStorage.setItem(key,s);}catch{}}
-const standalone=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-const open=document.getElementById('open'), config=document.getElementById('config'), hint=document.getElementById('hint');
-let target=valid(new URLSearchParams(location.hash.slice(1)).get('app'))||valid(get());
-function show(){if(target){save(target);open.href=target;open.hidden=false;config.hidden=true;}else{config.hidden=false;hint.textContent='기존 시간표 배포 주소를 입력하세요.';}}
-show();
-if(standalone&&target){hint.textContent='시간표를 여는 중입니다.';location.replace(target);}
-config.addEventListener('submit',e=>{e.preventDefault();target=valid(document.getElementById('url').value);if(!target){hint.textContent='올바른 Apps Script /exec 주소를 입력하세요.';return;}show();location.href=target;});
-</script><style>[hidden]{display:none!important}</style></body></html>
+const standalone = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+if (standalone) {
+  document.getElementById('hint').textContent = '시간표를 여는 중입니다.';
+  window.location.replace(document.getElementById('open').href);
+}
+</script></body></html>
